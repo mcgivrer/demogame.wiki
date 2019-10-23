@@ -1,4 +1,4 @@
-# the Game class
+# The Game class
 
 ## L for Loop
 
