@@ -28,10 +28,10 @@ In a well formed java class, let's name it `core.Game`, we will create those met
 
 
 ```java
-public class core.Game {
+public class Game {
   private boolean exit=false;
   
-  public core.Game(){
+  public Game(){
   }
   
   public void initialize(){}
@@ -54,7 +54,7 @@ public class core.Game {
   public void render(){}
   
   public static void main(String[] argc){
-    core.Game dm = new core.Game();
+    Game dm = new Game();
     rm.run();
   }
 }
