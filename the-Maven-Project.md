@@ -28,7 +28,7 @@ To run the project
 
 or you can run with the java command:
 
-   $> java -jar target/DemoGame-0.0.1-SNAPSHOT-shaded.jar
+    $> java -jar target/DemoGame-0.0.1-SNAPSHOT-shaded.jar
 
 and then a great window open !
 
