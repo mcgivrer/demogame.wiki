@@ -30,6 +30,7 @@ In a well formed java class, let's name it `core.Game`, we will create those met
 ```java
 public class Game {
   private boolean exit=false;
+  private long fps=60;
   
   public Game(String[] argc){
     argParser(argc);
@@ -44,10 +45,16 @@ public class Game {
 
   public loop(){
     float elapsed=0;
+    long startTime=System.currentMillis();
+    long lastTime=startTime;
     while(!exit){
+      startTime=System.currentMillis();
       input();
       update(elapsed);
+      elapsed=startTime-lastTime;
+      wait(fps,elapsed);
       render();
+      lastTime=startTime;
     }
   }
   private void input(){...}
