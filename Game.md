@@ -31,10 +31,11 @@ In a well formed java class, let's name it `core.Game`, we will create those met
 public class Game {
   private boolean exit=false;
   
-  public Game(){
+  public Game(String[] argc){
+    argParser(argc);
   }
   
-  public void initialize(){}
+  public void initialize(){...}
   
   public void run(){
     initialize();
@@ -49,12 +50,14 @@ public class Game {
       render();
     }
   }
-  public void input(){}
-  public void update(float elapsed){}
-  public void render(){}
+  private void input(){...}
+  private void update(float elapsed){}
+  private void render(){...}
+
+  private void argParser(String[] argc){...} 
   
   public static void main(String[] argc){
-    Game dm = new Game();
+    Game dm = new Game(argc);
     rm.run();
   }
 }
