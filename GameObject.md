@@ -42,3 +42,32 @@ public class core.Game {
   ...
 }
 ```
+
+and now adapt update processing to objects update:
+
+```java
+void update(float elapsed){
+  for(GameObject go:objects){
+    go.update(elapsed);
+  }
+}
+```
+And adapt the rendering process:
+```java
+void render(Graphics2D g){
+  for(GameObject go:objects){
+    go.render(r);
+  }
+}
+```
+
+Now, we need to add some object to our game; modify Game class to add:
+
+```java
+
+void generateObjects(){
+  ...TODO...
+}
+```
+
+and let's have a try and execute this.
