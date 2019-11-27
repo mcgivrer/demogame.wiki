@@ -2,5 +2,5 @@
 1. [the maven project](the-Maven-Project)
 1. [the Game class](Game)
 1. [GameObject's life](GameObject)
-1. [States of a game](State)
+1. [States of a game](States of a game)
 1. [Camera](Camera)
