@@ -123,3 +123,207 @@ public abstract class AbstractState implements State, KeyListener{
 }
 ```
 
+## StateManager{System}
+
+As we are building our first `System` in our project, we have to set some basics (one more time).
+
+A System is a kind of processor instantiated only one time for all the game. This is well known as a [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern "from Wikipedia, what is a Singleton?" ), a common [Software Design Pattern](https://en.wikipedia.org/wiki/Software_design_pattern "go and learn about software design pattern on wikipedia").
+
+We will cover this particular `SystemManager` in the next chapter, but what we only need to know right now is that the `System` is an *interface*, and our `StateManager` must implements all the necessary contract to be compatible with this contract. 
+
+As a System is the following interface :
+
+```java
+public interface System {
+    String getName();
+    int initialize(Game game);
+    void dispose();
+}
+```
+
+(see description in the next chapter [SystemManager](SystemManager))
+
+Our `StateManager`will need to manage a State lifecycle, and the delegation of operation from Game class to the State implementation to be activated on demand.
+
+First thing first, lets build the first methods to load, initialize and activate a State.
+
+```java
+@Slf4j
+public class StateManager extends AbstractSystem implements System {
+
+    private Map<String, State> states = new HashMap<>();
+    private State current;
+
+    public StateManager(Game g) {
+        super(g);
+        load(g.config.statesPath);
+    }
+    public void loadFromFile(String path) { ... }
+
+    public void activate(String s) { ... }
+
+    @Override
+    public String getName() {
+        return StateManager.class.getCanonicalName();
+    }
+
+    public int initialize(Game g) {
+        log.debug("StateManager system initialized");
+        return 0;
+    }
+
+    public void startState(Game g) {
+        if (current != null && current.isLoaded()) {
+            current.initialize(g);
+            log.debug("{} state started", this.current.getName());
+        }
+    }
+
+    @Override
+    public void dispose() { }
+
+    public void load(Game g) {
+        current.load(g);
+    }
+
+    public void input(Game g) {
+        current.input(g);
+    }
+
+    public void update(Game g, float elapsed) {
+        current.update(g, elapsed);
+    }
+
+    public void render(Game g, Renderer r) {
+        current.render(g, r);
+    }
+
+    public void dispose(Game g) {
+        current.dispose(g);
+    }
+
+    public void release(Game g) {
+        for (State s : states.values()) {
+            s.dispose(g);
+        }
+    }
+
+    public State getCurrent() {return current;}
+}
+```
+
+### Load states
+
+At `StateManagerSystem` initialization, a list of configured states must be prefetch into the states internal cache. this is achieved by the `loadFromFile(String pathFile)` method.
+
+This method is loading from a JSON file a list of  available states implementation for your game. Here is the heart of your game, where the game structure is defined.
+
+The file *game.json* at root of projet :
+
+```json
+{
+  "defaultState": "game",
+  "states": {
+    "game": "demo.states.DemoState"
+  }
+}
+```
+
+The JSON structure is quite easy to understand. a list of "states" in a map where `"game":"demo.states.TestClass"`is one State. The "defaultState" is setting the first State to be activated at game start.
+
+#### loading ?
+
+The `loadFromFile()` method is based on the *Gson* library:
+
+```java
+public void load(String path) {
+  try {
+    String gameStates = ResourceManager.getString("/res/game.json");
+    Gson gs = new Gson();
+    StatesMap statesMap = gs.fromJson(gameStates, StatesMap.class);
+    for (Entry<String, String> stateItem : statesMap.states.entrySet()) {
+       Class<State> cs = (Class<State>) Class.forName(stateItem.getValue());
+       State s = cs.newInstance();
+       s.setGame(game);
+       states.put(stateItem.getKey(), s);
+       log.info("load state {}", stateItem.getKey());
+    }
+    activate(statesMap.defaultState);
+  } catch (IllegalAccessException 
+         | InstantiationException 
+         | ClassNotFoundException e) {
+    log.info("Unable to create class ", e);
+  }
+}
+```
+
+A simple trick is used here to load and access quickly the Json attributes values: A class StatesMap is the exact reflect of the game.json file:
+
+```java
+public class StatesMap {
+  public String defaultState = "";
+  public Map<String, String> states;
+}
+```
+
+So after reading the json file, you can just access the `StatesMap`  properties.
+
+For this first implementation, we will just load corresponding class from class path, an store in a map the corresponding instance of each declared states.
+
+So, after loading the file, all states have there own instance and then are ready to be activated.
+
+#### Activate a state
+
+The main purpose for `StateManager` is to activate a specific State, this is accomplished by the activate (sic) method:
+
+```java
+public void activate(String s) {
+  if(current!=null){
+    current.lostFocus(game);
+  }
+  current = states.get(s);
+  if (!current.isLoaded()) {
+    current.load(game);
+    current.activate(game);
+    log.debug("activate state {}", s);
+  }
+  current.onFocus(game);
+}
+```
+
+The method's steps are the following:
+
+1. if a  state is already activated, we need to notify the current state that it is going to be disabled. we first tell him that it lost focus.
+
+2. we get the request state from the list of loaded state  and is state load operation has not been done, call the load method.
+
+3. execute the specific `activate` operation on the state to be activated. 
+
+4. finally tell the current activated step that it got focus.
+
+
+
+### A Test State
+
+A Test State to test the `SystemManager`.
+
+```java
+public class TestState extends AbstractState implements State{
+    
+    public TestState(Game g) {
+        super(g);
+    }
+	/*---- State Lifecycle Management ----*/
+    public void initialize(Game g) {}
+    public void load(Game g) {}
+    public boolean isLoaded() {return true;}
+    public void dispose(Game g) {}
+
+    /*---- Game loop State's implemenation ----*/
+    public void input(Game g) {}
+    public void update(Game g, float elapsed) {}
+    public void render(Game g, Renderer r) {}
+}
+```
+
+The first methods will `initialize()` all needed objects to be manage by this state.
