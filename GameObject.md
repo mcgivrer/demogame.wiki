@@ -24,7 +24,7 @@ Manage our objects will be easier by adding a name and some free attributes map.
 So, our core.Game class will be enhance with some objects:
 
 ```java
-public class core.Game {
+public class Game {
   ...
   
   private Map<String,GameObject> objects;
