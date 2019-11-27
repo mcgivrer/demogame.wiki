@@ -35,3 +35,12 @@ Each of those methods receive the parent Game object to access easily to all sys
 ## AbstractState
 
 As we have already describe it, some methods processing from one state to another are common and standard. We won't recode each time the same thing, so we are going to create an abstract class to support the state lifecycle management.
+
+The base class of all state's implementations will provide operational mechanism to the State manager to initialize, switch, and release resources, but also to delegate the inputs, updates and renders to each implementation correspond to each state and gameplay.
+
+```java
+public class AbstractState {
+  String name;
+  ...
+}
+```
