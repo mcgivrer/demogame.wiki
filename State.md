@@ -8,7 +8,7 @@ As a sample, we can enumerate the kind of states composing a traditional 2D plat
 - the inventory screen where player manages his items,
 - the pause screen, accessing some quick menu entries to resume or quit the party game.
 
-I think you got it ;)
+I think you're got it ;)
 
 ## State interface
 
