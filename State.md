@@ -21,27 +21,38 @@ The state interface is the ring to rules them all, a contract to switch easily f
 To achieve this goal, the interface must define what are the necessary game operation like manage input, update the state, and some specific rendering processing.
 
 ```java
-public interface State{
+public interface State {
+
   String getName();
-  int initialize(Game g);
+
+  void initialize(Game g);
   void load(Game g);
-  void activate(Game g);
-  void input(Game g);
-  void update(Game g, double elapsed);
-  Void render(Game g, Graphics2D g);
+  boolean isLoaded();
+  void onFocus(Game g);
+  void lostFocus(Game g);
   void dispose(Game g);
+
+  void input(Game g);
+  void update(Game g, float elapsed);
+  void render(Game g, Renderer r);
+
+  void addObject(GameObject go);
+  void addAllObject(Collection<GameObject> objects);
+  void removeObject(GameObject go);
+  void removeObject(String name);
+  void removeFilteredObjects(String nameFilter);
 }
 ```
 
-Diving into the interface signature, you will recognize some of the methods coming from the Game class itself, to answer to the famous trio "input, update,render". And others are useful to manage the state lifecycle from instantiating (initialize, load and activate) to release it (dispose).
+Diving into the interface signature, you will recognize some of the methods coming from the Game class itself, to answer to the famous trio "input, update,render". And others are useful to manage the state life-cycle from instantiating (initialize, load and activate) to release it (dispose).
 
 Each of those methods receive the parent Game object to access easily to all systems. In a next chapter we will cover how to access systems throw a dedicated object manager.
 
 ## AbstractState
 
-As we have already describe it, some methods processing from one state to another are common and standard. We won't ^re^code each time the same thing, so we are going to create an abstract class to support the state lifecycle management.
+As we have already describe it, some methods processing from one state to another are common and standard. We won't ^re^code each time the same thing, so we are going to create an abstract class to support the state life-cycle management.
 
-The base class of all state's implementations will provide operational mechanism to the State manager to initialize, switch, and release resources, but also to delegate the inputs, updates and renders to each implementation correspond to each state and gameplay.
+The base class of all state's implementations will provide operational mechanism to the State manager to initialize, switch, and release resources, but also to delegate the inputs, updates and renders to each implementation correspond to each state and game-play.
 
 ```java
 public abstract class AbstractState implements State{
@@ -83,7 +94,7 @@ Those are mandatory attributes and methods.
 1. Life-cycle management,
 2. State game processing.
 
-But to be easy to manage, we will need more operation around object management, so let's add more methods :
+But to be easy to manage, we will need more operation around `GameObject` management, so let's add more methods :
 
 ```java
   /*---- Objects management ----*/
@@ -97,9 +108,11 @@ But to be easy to manage, we will need more operation around object management, 
   public Map<String, GameObject> getObjects() {...}
 ```
 
-And to implement common behaviors on some user interaction, like intercepting key pressed event, we will need to implement some user key input listener:
+And to implement common behaviors on some user interaction, like intercepting key pressed event, we will need to implement some user key input listener. let's implement the `KeyListener` interface in our `AbstractState`:
 
 ```java
+public abstract class AbstractState implements State, KeyListener{
+  ...
   /*---- KeyListener implementation ----*/
   @Override
   public void keyTyped(KeyEvent e) {...}
@@ -107,5 +120,6 @@ And to implement common behaviors on some user interaction, like intercepting ke
   public void keyPressed(KeyEvent e) {...}
   @Override
   public void keyReleased(KeyEvent e) {...}
+}
 ```
 
