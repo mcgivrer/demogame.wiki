@@ -44,6 +44,8 @@ Just to be clear, only Java is not the only way in our project, I added some sma
 - converting Json<=>Pojo
 - logging information for mainly debug purpose.
 
+#### PoJo easily
+
 For the first use case, I propose to use the `lombok` library to simplify PoJo writing:
 ```java
 @Data
