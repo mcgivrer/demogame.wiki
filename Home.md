@@ -9,4 +9,4 @@ Most of the game is out of configuration and some character and gameplay behavio
 
 As an shorter introduction to what is happening here, a beautiful diagram is the best thing to have.
 
-![A global class diagram overview](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/mcgivrer/demogame/develop/src/docs/resources/diagrams/class-diagram-overview.uml)
+![A global class diagram overview](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/mcgivrer/demogame/develop/src/docs/resources/diagrams/class-diagram-overview.uml)
