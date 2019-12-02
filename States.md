@@ -301,7 +301,9 @@ The method's steps are the following:
 
 4. finally tell the current activated step that it got focus.
 
+But activating the state is not enough. You must initialize the active state to instantiate or set its own objects, ready to "play".
 
+ 
 
 ### A Test State
 
@@ -319,7 +321,7 @@ public class TestState extends AbstractState implements State{
     public boolean isLoaded() {return true;}
     public void dispose(Game g) {}
 
-    /*---- Game loop State's implemenation ----*/
+    /*---- Game loop State's implementation ----*/
     public void input(Game g) {}
     public void update(Game g, float elapsed) {}
     public void render(Game g, Renderer r) {}
@@ -327,3 +329,66 @@ public class TestState extends AbstractState implements State{
 ```
 
 The first methods will `initialize()` all needed objects to be manage by this state.
+
+So yes, this `TestState` is doing nothing ! Its purpose is only to test the manager...  
+
+Integrating the `StateManagerSystem` with the `Game` class is the next step.
+
+## StateManager into the Game
+
+The `StateManager` must be initialized at game start. let's modify the Game class accordingly to this aim:
+
+```java
+public class Game {
+  ...
+  // Constructor
+  public Game(String[] argc) {
+    super();
+    config = Config.analyzeArgc(argc);
+  }
+  // the run open the game   
+  public void run() {
+    initialize();
+    loop();
+    dispose();
+    System.exit(0);
+  }
+  
+  public void initialize() {
+    stateManager = new StateManager(this);
+  }
+        
+  private void loop() {
+    stateManager.startState(this);
+  ...
+  	while (!exitRequest) {
+	...
+      stateManager.input(this);
+      stateManager.update(this, elapsed);
+      stateManager.render(this, renderer);
+	...
+    }
+  }
+  ...
+  public static void main(String[] argc) {
+    Game dg = new Game(argc);
+    dg.run();
+  }
+}
+```
+
+In the initialization, we create the `StateManager` instance, and then initialize it. And from the `loop()`, delegates all processing to state:
+
+```java
+while (!exitRequest) {
+  ...
+  stateManager.input(this);
+  stateManager.update(this, elapsed);
+  stateManager.render(this, renderer);
+  ...
+}
+```
+
+We've just created a new way to make a greater game ;)
+
+Next step is how to manage render those `GameObject`. 
