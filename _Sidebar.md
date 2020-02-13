@@ -5,3 +5,5 @@
 1. [States of a game](States)
 1. [System Manager](SystemManager)
 1. [Camera](Camera)
+1. [Behaviors](Behaviors-and-Lua-Script)
+
