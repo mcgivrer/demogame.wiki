@@ -70,7 +70,7 @@ public class Game {
 }
 ```
 
-the structure of this class is a a basic for any game you would like to create.
+The structure of this class is a basic for any game you would like to create.
 
 First initialize things, then start looping.
 
