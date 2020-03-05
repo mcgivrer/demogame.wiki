@@ -1,3 +1,4 @@
+@startuml
 skinparam monochrome true
 interface System{
     +initialize(g:Game)
@@ -56,3 +57,4 @@ BBox "1"--"1" GameObject:bbox
 GameObject "1"--"*" GameObject:child
 PhysicEngineSystem "1"--"*" GameObject:objects
 PhysicEngineSystem "1"--"1" World:world
+@enduml
