@@ -6,7 +6,7 @@ The `PhysicEngineSystem`, implementing the `System` interface, will perform Game
 
 Here is an overview of needed modification:
 
-![Physic Engine System integration in class diagram](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/mcgivrer/demogame/develop/src/docs/resources/diagrams/class-diagram-overview.txt)
+![Physic Engine System integration in class diagram](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/mcgivrer/demogame/develop/src/docs/resources/diagrams/physic-engine-system.txt "The Physic Engine System class diagram")
 
 ## The classes
 
