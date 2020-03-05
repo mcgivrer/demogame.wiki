@@ -5,5 +5,5 @@
 1. [Scenes of a game](Scenes)
 1. [System Manager](SystemManager)
 1. [Camera](Camera)
-1. [Behaviors](Behaviors-and-Lua-Script)
+1. [Behaviors and LUA scripts](Behaviors-and-Lua-Script)
 1. [Physic Engine](physic_engine_system)
